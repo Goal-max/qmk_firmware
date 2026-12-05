@@ -72,6 +72,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         //accidental modifier trigger when typing
 	      tap_code16(RCTL(KC_L));
     	  tap_code16_delay(LSFT(KC_ENT), 1000);
+        register_mods(MOD_BIT(KC_RGUI));
+        tap_code(KC_LEFT);
+        unregister_mods(MOD_BIT(KC_RGUI));
 	    }
      	return false;
 	    break;
@@ -563,7 +566,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     CAPG, KC_M, KC_2, KC_4, KC_6, KC_8, KC_LGUI,
     KC_LALT, LCTL_T(LowerD), LSFT_T(KC_9), _______, _______, RSFT_T(KC_0),
     RCTL_T(KC_COMM), RALT_T(KC_DOT), KC_RGUI, _______, _______, _______, _______),
-    [5] = LAYOUT_split_3x5_2(_______, _______, _______, _______, _______, _______, _______, _______, _______, QK_BOOT, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______)
+    [5] = LAYOUT_split_3x5_2(_______, _______, _______, _______, _______,
+    _______, _______, _______, _______, QK_BOOT, _______, _______, _______,
+    _______, _______, _______, _______, _______, _______, _______, QK_BOOT, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______)
 };
 
 
