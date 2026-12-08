@@ -71,13 +71,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         //been programmed to not work to prevent rollover 
         //accidental modifier trigger when typing
 	      tap_code16(RCTL(KC_L));
-    	  tap_code16_delay(LSFT(KC_ENT), 1000);
-    	  tap_code16_delay(RCTL(KC_L), 1000);
-    	  tap_code16_delay(LSFT(KC_ENT), 1000);
-        register_mods(MOD_BIT(KC_RGUI));
-    	  tap_code16_delay(RGUI(KC_RGHT), 1000);
-    	  tap_code16_delay(RGUI(KC_RGHT), 1000);
-        unregister_mods(MOD_BIT(KC_RGUI));
+    	  tap_code16_delay(LSFT(KC_ENT), 2000);
+    	  tap_code16_delay(RCTL(KC_L), 2000);
+    	  tap_code16_delay(LSFT(KC_ENT), 2000);
 	    }
      	return false;
 	    break;
