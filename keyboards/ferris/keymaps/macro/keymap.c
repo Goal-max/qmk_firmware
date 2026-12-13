@@ -37,7 +37,8 @@ enum custom_keycodes {
     //NEW_TAB, //ctrl t
     CLOSE_TAB, //ctrl w
     UARROW,  //up arrow + enter when held
-    LowerD //lower d + enter key for vim, ctrl when held
+    LowerD, //lower d + enter key for vim, ctrl when held
+    CLOSE_TPL //revert to one window
 };
 
 //define keycodes for customised tap-hold keys where tap AND hold function is a
@@ -72,11 +73,27 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         //accidental modifier trigger when typing
 	      tap_code16(RCTL(KC_L));
     	  tap_code16_delay(LSFT(KC_ENT), 1000);
-    	  tap_code16_delay(RCTL(KC_L), 1000);
+	      tap_code16_delay(RCTL(KC_L), 1000);
     	  tap_code16_delay(LSFT(KC_ENT), 1000);
+        register_mods(MOD_BIT(KC_RGUI));
+        tap_code16(KC_RGHT);
+        unregister_mods(MOD_BIT(KC_RGUI));
 	    }
      	return false;
 	    break;
+    case CLOSE_TPL:
+      if (record->event.pressed) {
+        tap_code16(RGUI(KC_LEFT));
+        register_mods(MOD_BIT(KC_RGUI));
+        tap_code16(LT(5, KC_Q));
+        unregister_mods(MOD_BIT(KC_RGUI));
+        tap_code16(RGUI(KC_LEFT));
+        register_mods(MOD_BIT(KC_RGUI));
+        tap_code16(LT(5, KC_Q));
+        unregister_mods(MOD_BIT(KC_RGUI));
+      }
+      return false;
+      break;
     case LT(0, KC_PIPE): 
       if (record->tap.count) {
         if(record->event.pressed) {
@@ -581,6 +598,7 @@ const uint16_t PROGMEM splitWin[] = {KC_B, KC_G, COMBO_END};
 const uint16_t PROGMEM colon[] = {KC_S, LCTL_T(KC_D), COMBO_END};
 const uint16_t PROGMEM equal[] = {KC_T, LSFT_T(KC_V), COMBO_END};
 //right vertical combos
+const uint16_t PROGMEM closetpl[] = {KC_J, KC_M, COMBO_END};
 const uint16_t PROGMEM larrow[] = {KC_U, KC_E, COMBO_END};
 const uint16_t PROGMEM rarrow[] = {KC_Y, KC_I, COMBO_END};
 const uint16_t PROGMEM par[] = {KC_N, RSFT_T(KC_H), COMBO_END};
@@ -643,6 +661,7 @@ combo_t key_combos[] = {
     COMBO(dblquo, LT(0, KC_QUOT)),
     COMBO(navlayer, TO(2)),
     //right vertical combos
+    COMBO(closetpl, CLOSE_TPL), 
     COMBO(larrow, LARROW), //hold causes alt + left arrow
     COMBO(rarrow, LT(0, KC_RGHT)), //hold causes alt + right arrow
     COMBO(par, LT(0, PAR)),
