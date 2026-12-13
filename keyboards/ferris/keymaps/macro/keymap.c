@@ -73,8 +73,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         //accidental modifier trigger when typing
 	      tap_code16(RCTL(KC_L));
     	  tap_code16_delay(LSFT(KC_ENT), 1000);
-	      tap_code16_delay(RCTL(KC_L), 1000);
-    	  tap_code16_delay(LSFT(KC_ENT), 1000);
+	      tap_code16_delay(RCTL(KC_L), 2000);
+    	  tap_code16_delay(LSFT(KC_ENT), 2000);
 	    }
      	return false;
 	    break;
