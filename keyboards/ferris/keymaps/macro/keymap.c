@@ -75,9 +75,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     	  tap_code16_delay(LSFT(KC_ENT), 1000);
 	      tap_code16_delay(RCTL(KC_L), 1000);
     	  tap_code16_delay(LSFT(KC_ENT), 1000);
-        register_mods(MOD_BIT(KC_RGUI));
-        tap_code16(KC_RGHT);
-        unregister_mods(MOD_BIT(KC_RGUI));
 	    }
      	return false;
 	    break;
