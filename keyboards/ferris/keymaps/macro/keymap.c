@@ -616,6 +616,8 @@ const uint16_t PROGMEM baselayer[] = {KC_F, KC_P, KC_S, KC_T, COMBO_END};
 const uint16_t PROGMEM tplpgup[] = {KC_W, KC_F, KC_P, COMBO_END};
 const uint16_t PROGMEM tab[] = {KC_R, KC_S, KC_T, COMBO_END};
 const uint16_t PROGMEM tplpgdn[] = {LALT_T(KC_C), LCTL_T(KC_D), LSFT_T(KC_V), COMBO_END};
+//left 4-key 
+const uint16_t PROGMEM leftwindow[] = {KC_A, KC_R, KC_S, KC_T, COMBO_END};
 //const uint16_t PROGMEM baselayer[] = {KC_A, KC_R, KC_S, KC_T, COMBO_END};
 const uint16_t PROGMEM dblpgup[] = {LALT_T(KC_C), LCTL_T(KC_D), COMBO_END};
 const uint16_t PROGMEM dblpgdn[] = {LCTL_T(KC_D), LSFT_T(KC_V), COMBO_END};
@@ -626,6 +628,8 @@ const uint16_t PROGMEM enter[] = {KC_N, KC_E, KC_I, COMBO_END};
 //const uint16_t PROGMEM leftWindow[] = {RSFT_T(KC_H), RCTL_T(KC_COMM), COMBO_END};
 //const uint16_t PROGMEM rightWindow[] = {RCTL_T(KC_COMM), RALT_T(KC_DOT), COMBO_END};
 const uint16_t PROGMEM dblquo[] = {KC_N, KC_I, COMBO_END};
+//right 4-key combos
+const uint16_t PROGMEM rightwindow[] = {KC_N, KC_E, KC_I, KC_O, COMBO_END};
 //both side combos
 const uint16_t PROGMEM numlayer[] = {LT(3,KC_BSPC), LT(3,KC_SPC), COMBO_END};
 combo_t key_combos[] = {
@@ -646,6 +650,7 @@ combo_t key_combos[] = {
     COMBO(tplpgdn, LT(0, KC_PGDN)),
     COMBO(dblpgup, LT(0, PGUP_DBL)), //double page up when held
     COMBO(dblpgdn, LT(0, PGDN_DBL)), //double page down when held
+    COMBO(leftwindow, LGUI(KC_LEFT)), //GUI + left arrow
     //left vertical combos
     COMBO(uarrow, LT(0, UARROW)),
     COMBO(darrow, KC_DOWN),
@@ -657,6 +662,8 @@ combo_t key_combos[] = {
     COMBO(quo, LT(0, QUO)),
     COMBO(dblquo, LT(0, KC_QUOT)),
     COMBO(navlayer, TO(2)),
+    //right 4-key combos
+    COMBO(rightwindow, LGUI(KC_RGHT)), //GUI + right arrow
     //right vertical combos
     COMBO(closetpl, CLOSE_TPL), 
     COMBO(larrow, LARROW), //hold causes alt + left arrow
